@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Rescate y Adopción de Animales</h1>
+        <p>Sistema de ayuda para animales rescatados</p>
+    </header>
+
+    <nav>
+        <a href="#botones">Botones</a>
+        <a href="#formularios">Formularios</a>
+        <a href="#tarjetas">Animales</a>
+        <a href="#alertas">Alertas</a>
+    </nav>
+
+    <main>
+
+        <!-- BOTONES -->
+        <section id="botones">
+            <h2>Botones</h2>
+
+            <button class="primario" onclick="mostrarMensaje('Registro seleccionado ')">
+                Registrar
+            </button>
+
+            <button class="secundario" onclick="mostrarMensaje('Consulta seleccionada ')">
+                Consultar
+            </button>
+
+            <button class="peligro" onclick="mostrarMensaje('Opción de eliminar seleccionada')">
+                Eliminar
+            </button>
+
+            <p id="mensaje"></p>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section id="formularios">
+            <h2>Formulario de animales</h2>
+
+            <form onsubmit="guardarAnimal(event)">
+
+                <label for="nombre">Nombre del animal:</label>
+                <input type="text" id="nombre" placeholder="Escriba el nombre" required>
+
+                <label for="tipo">Tipo de animal:</label>
+                <select id="tipo" required>
+                    <option value="">Seleccione</option>
+                    <option value="Perro">Perro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Conejo">Conejo</option>
+                </select>
+
+                <button type="submit" class="primario">Guardar</button>
+
+            </form>
+
+            <p id="mensajeFormulario"></p>
+        </section>
+
+        <!-- TARJETAS -->
+        <section id="tarjetas">
+            <h2>Animales rescatados</h2>
+
+            <div class="tarjetas">
+
+                <div class="card">
+                    <h3>🐶 Marshall</h3>
+                    <p>Perro rescatado de la calle.</p>
+                    <span class="alta">Urgencia alta</span>
+                </div>
+
+                <div class="card">
+                    <h3>🐱 Luna</h3>
+                    <p>Gatita en recuperación.</p>
+                    <span class="media">Urgencia media</span>
+                </div>
+
+                <div class="card">
+                    <h3>🐰 Copito</h3>
+                    <p>Conejo rescatado y estable.</p>
+                    <span class="baja">Urgencia baja</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ALERTAS -->
+        <section id="alertas">
+            <h2>Estados de los animales</h2>
+
+            <span class="alta">Alta</span>
+            <span class="media">Media</span>
+            <span class="baja">Baja</span>
+        </section>
+
+    </main>
+
+    <div style="background-color: #e4eee5; width: 100%; padding: 25px 10px; text-align: center; clear: both;">
+
+    <p style="text-align: center; margin: 10px auto;">
+        Desarrollado por Neyda Magaly Zambrano Macias
+    </p>
+
+    <p style="text-align: center; margin: 10px auto;">
+        Sistema de Rescate y Adopción - 2026
+    </p>
+
+    <p style="text-align: center; margin: 10px auto;">
+        Tecnología de Información y Comunicación
+    </p>
+
+</div>
+
+    <script>
+        function mostrarMensaje(texto) {
+            document.getElementById("mensaje").textContent = texto;
+        }
+
+        function guardarAnimal(event) {
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let tipo = document.getElementById("tipo").value;
+
+            document.getElementById("mensajeFormulario").textContent =
+                "Animal registrado correctamente: " + nombre + " (" + tipo + ")";
+
+            document.querySelector("form").reset();
+        }
+    </script>
+
+</body>
+</html>
